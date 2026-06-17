@@ -1,0 +1,10 @@
+node_modules/
+outputs/
+exports/
+.pycache-route-card/
+**/__pycache__/
+**/*.pyc
+.skill-build-tests/tmp/
+.skill-build-tests/fixtures*/
+recommend-skill-workflows-workspace/
+.DS_Store

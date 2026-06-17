@@ -1,0 +1,59 @@
+name: Route quality issue
+description: Report route recommendations that are too heavy, misordered, or miss important gaps.
+title: "[route-quality] "
+labels:
+  - route-quality
+  - monitoring
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when the Skill triggered correctly, but the recommended route was not useful enough.
+  - type: textarea
+    id: goal
+    attributes:
+      label: User goal
+      description: Paste the goal or prompt that generated the route.
+    validations:
+      required: true
+  - type: checkboxes
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - label: Too many Skills or unnecessary steps
+        - label: Wrong or confusing execution order
+        - label: Missing important Skill or capability
+        - label: Missing, incorrect, or over-stated gap
+        - label: Recommendation was too abstract to act on
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected route behavior
+      description: Describe what a useful route should have done.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual route behavior
+      description: Describe what the Skill recommended.
+    validations:
+      required: true
+  - type: dropdown
+    id: repeat
+    attributes:
+      label: Has this repeated?
+      options:
+        - First observation
+        - Second similar observation
+        - Repeated pattern
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link or paste route output excerpts.
+    validations:
+      required: false

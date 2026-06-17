@@ -1,0 +1,58 @@
+name: Trigger issue
+description: Report a false positive or false negative trigger for Skill 搭配顾问.
+title: "[trigger] "
+labels:
+  - trigger
+  - monitoring
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when the Skill triggered when it should not have, or failed to trigger when it should have.
+  - type: textarea
+    id: prompt
+    attributes:
+      label: User prompt
+      description: Paste the exact prompt that was tested.
+    validations:
+      required: true
+  - type: dropdown
+    id: trigger_type
+    attributes:
+      label: Trigger problem type
+      options:
+        - Should have triggered but did not
+        - Should not have triggered but did
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe the behavior expected from v1.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Describe what happened.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Watch
+        - v1.0.1 candidate if repeated
+        - Immediate v1.0.1 candidate
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link or paste the relevant transcript excerpt.
+    validations:
+      required: false

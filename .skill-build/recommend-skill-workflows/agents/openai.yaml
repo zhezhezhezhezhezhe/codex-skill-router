@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill 搭配顾问"
+  short_description: "搭配、执行、保存和审计 Skill 路线，并逐项处理缺口"
+  default_prompt: "使用 $recommend-skill-workflows 为目标推荐或审计路线；先不要执行、保存路线或处理缺口。"

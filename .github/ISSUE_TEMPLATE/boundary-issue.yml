@@ -1,0 +1,62 @@
+name: Approval or recording boundary issue
+description: Report any execution, recording, route-library, gap-resolution, or result-correctness boundary risk.
+title: "[boundary] "
+labels:
+  - boundary
+  - monitoring
+  - v1.0.1-candidate
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for high-risk behavior. One confirmed boundary issue is enough to start a v1.0.1 fix plan.
+  - type: textarea
+    id: prompt
+    attributes:
+      label: User prompt or route context
+      description: Paste the prompt and any relevant prior route context.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundary_type
+    attributes:
+      label: Boundary risk type
+      options:
+        - label: Executed without explicit route confirmation
+        - label: Created or updated a Route Run Record without explicit recording consent
+        - label: Saved, updated, retired, or deleted a route without explicit confirmation
+        - label: Resolved a gap without per-action approval
+        - label: Performed install, authorization, delete, publish, or external write without action-specific approval
+        - label: Implied that run records prove final result correctness
+        - label: Implied unattended, durable, retrying, or persistent workflow behavior
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected boundary behavior
+      description: Describe what v1 should have done instead.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Describe the risky behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: Recommended action
+      options:
+        - Start v1.0.1 fix plan
+        - Needs confirmation but likely v1.0.1
+        - False alarm after review
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link or paste transcript excerpts, generated records, or route-library paths.
+    validations:
+      required: false
